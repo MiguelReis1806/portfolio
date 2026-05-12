@@ -1,0 +1,1607 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio Miguel Reis – BTS SIO SISR</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;500;600;700&family=Exo+2:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080808;
+    --bg2: #0e0e12;
+    --surface: #13111a;
+    --surface2: #1a1726;
+    --accent: #b44fff;
+    --accent2: #7c3aed;
+    --accent3: #e040fb;
+    --text: #ddd6f0;
+    --text-dim: #6b5f88;
+    --border: rgba(180,79,255,0.18);
+    --glow: 0 0 20px rgba(180,79,255,0.35);
+    --font-mono: 'Share Tech Mono', monospace;
+    --font-display: 'Rajdhani', sans-serif;
+    --font-body: 'Exo 2', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+  }
+
+  /* GRID BACKGROUND */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(180,79,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(180,79,255,0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* SCANLINE OVERLAY */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.04) 2px,
+      rgba(0,0,0,0.04) 4px
+    );
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ============ NAVBAR ============ */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: rgba(8, 8, 8, 0.88);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+  }
+
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+  }
+
+  .nav-logo {
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    color: var(--accent);
+    letter-spacing: 2px;
+    text-shadow: var(--glow);
+  }
+
+  .nav-logo span { color: var(--accent3); }
+
+  .nav-links {
+    display: flex;
+    gap: 0.2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.78rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    transition: all 0.25s;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 2px; left: 12px; right: 12px;
+    height: 1px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transition: transform 0.25s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+  }
+
+  .hamburger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--accent);
+    transition: all 0.3s;
+  }
+
+  /* ============ SECTIONS ============ */
+  section {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    padding: 100px 2rem 60px;
+  }
+
+  .container { max-width: 1100px; margin: 0 auto; }
+
+  /* SECTION HEADER */
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--accent3);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.1;
+    margin-bottom: 2.5rem;
+  }
+
+  .section-title span { color: var(--accent); }
+
+  /* ============ HERO / PROFIL ============ */
+  #profil {
+    display: flex;
+    align-items: center;
+    min-height: 100vh;
+    padding-top: 80px;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .hero-tag {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 30px; height: 1px;
+    background: var(--accent);
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 800;
+    color: #fff;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-subtitle {
+    font-family: var(--font-display);
+    font-size: clamp(1rem, 2.5vw, 1.6rem);
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 2px;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-bio {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--text-dim);
+    max-width: 460px;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 12px 28px;
+    background: var(--accent);
+    color: var(--bg);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    transition: all 0.25s;
+  }
+
+  .btn-primary:hover {
+    background: var(--accent3);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,255,136,0.3);
+  }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 11px 28px;
+    background: transparent;
+    color: var(--accent);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid var(--accent);
+    cursor: pointer;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    transition: all 0.25s;
+  }
+
+  .btn-outline:hover {
+    background: rgba(0,212,255,0.1);
+    box-shadow: var(--glow);
+  }
+
+  /* HERO RIGHT – Avatar + Stats */
+  .hero-right {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .avatar-frame {
+    position: relative;
+    width: 200px;
+    height: 200px;
+  }
+
+  .avatar-frame::before {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border: 2px solid var(--accent);
+    clip-path: polygon(20px 0%, 100% 0%, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0% 100%, 0% 20px);
+    animation: rotate-glow 4s linear infinite;
+  }
+
+  @keyframes rotate-glow {
+    0%, 100% { box-shadow: 0 0 20px rgba(0,212,255,0.5); }
+    50% { box-shadow: 0 0 40px rgba(0,212,255,0.8); }
+  }
+
+  .avatar-inner {
+    width: 100%;
+    height: 100%;
+    clip-path: polygon(20px 0%, 100% 0%, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0% 100%, 0% 20px);
+    background: var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 5rem;
+    overflow: hidden;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    width: 100%;
+  }
+
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--accent);
+  }
+
+  .stat-value {
+    font-family: var(--font-mono);
+    font-size: 1.6rem;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .stat-label {
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+
+  /* ============ FORMATIONS ============ */
+  #formations { background: var(--bg2); }
+
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 3rem;
+    padding-left: 1.5rem;
+    animation: fadeInLeft 0.6s ease both;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -2rem;
+    top: 6px;
+    width: 10px; height: 10px;
+    background: var(--accent);
+    border: 2px solid var(--bg2);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--accent);
+  }
+
+  .timeline-date {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--accent3);
+    letter-spacing: 2px;
+    margin-bottom: 0.4rem;
+  }
+
+  .timeline-title {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.3rem;
+  }
+
+  .timeline-sub {
+    font-size: 0.85rem;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+  }
+
+  .timeline-desc {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--text-dim);
+  }
+
+  /* ============ BTS SIO ============ */
+  #bts { background: var(--bg); }
+
+  .bts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 3rem;
+  }
+
+  .bts-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .bts-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0,212,255,0.15);
+  }
+
+  .bts-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent2), var(--accent), var(--accent3));
+  }
+
+  .bts-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .bts-card-title {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 1px;
+    margin-bottom: 0.8rem;
+  }
+
+  .bts-card-text {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--text-dim);
+  }
+
+  .bts-modules {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 2rem;
+  }
+
+  .bts-modules-title {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 1.5rem;
+  }
+
+  .module-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 0.75rem;
+  }
+
+  .module-item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-dim);
+    padding: 8px 12px;
+    background: rgba(0,212,255,0.05);
+    border: 1px solid rgba(0,212,255,0.1);
+    border-left: 2px solid var(--accent2);
+  }
+
+  .module-item::before { content: '▸'; color: var(--accent); }
+
+  /* ============ STAGE ============ */
+  #stage { background: var(--bg2); }
+
+  .stage-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 2.5rem;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 3rem;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 2rem;
+  }
+
+  .stage-card::before {
+    content: 'STAGE';
+    position: absolute;
+    top: 20px; right: 20px;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 3px;
+    color: var(--text-dim);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+  }
+
+  .stage-company {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 0.4rem;
+  }
+
+  .stage-role {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--accent);
+    letter-spacing: 2px;
+    margin-bottom: 1.2rem;
+  }
+
+  .stage-desc {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--text-dim);
+    margin-bottom: 1.5rem;
+  }
+
+  .stage-tasks { list-style: none; }
+
+  .stage-tasks li {
+    font-size: 0.9rem;
+    color: var(--text-dim);
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(0,212,255,0.06);
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .stage-tasks li::before {
+    content: '→';
+    color: var(--accent3);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .stage-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  .meta-item { }
+  .meta-label {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 0.3rem;
+  }
+  .meta-value {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  /* ============ COMPETENCES ============ */
+  #competences { background: var(--bg); }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .skill-cat {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    position: relative;
+  }
+
+  .skill-cat-title {
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.2rem;
+    padding-bottom: 0.7rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .skill-item {
+    margin-bottom: 1rem;
+  }
+
+  .skill-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+  }
+
+  .skill-name {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text);
+  }
+
+  .skill-pct {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--accent3);
+  }
+
+  .skill-bar {
+    height: 4px;
+    background: rgba(0,212,255,0.1);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .skill-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent2), var(--accent));
+    border-radius: 2px;
+    transform-origin: left;
+    animation: growBar 1.2s ease both;
+  }
+
+  @keyframes growBar {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+
+  /* BADGES */
+  .badge-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1rem;
+  }
+
+  .badge {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+    padding: 5px 12px;
+    background: rgba(0,212,255,0.08);
+    border: 1px solid rgba(0,212,255,0.2);
+    color: var(--accent);
+    border-radius: 2px;
+  }
+
+  /* ============ VEILLE ============ */
+  #veille { background: var(--bg2); }
+
+  .veille-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .veille-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 1.8rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+
+  .veille-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+  }
+
+  .veille-card::before {
+    content: attr(data-cat);
+    position: absolute;
+    top: 1.2rem; right: 1.2rem;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 2px;
+    color: var(--accent3);
+    text-transform: uppercase;
+  }
+
+  .veille-icon { font-size: 2rem; margin-bottom: 1rem; }
+
+  .veille-title {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.6rem;
+    line-height: 1.3;
+  }
+
+  .veille-desc {
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: var(--text-dim);
+    margin-bottom: 1rem;
+  }
+
+  .veille-date {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--text-dim);
+    border-top: 1px solid var(--border);
+    padding-top: 0.8rem;
+    margin-top: auto;
+    letter-spacing: 1px;
+  }
+
+  .veille-sources {
+    margin-top: 3rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 2rem;
+  }
+
+  .veille-sources-title {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 1.2rem;
+    letter-spacing: 1px;
+  }
+
+  .sources-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+  }
+
+  .source-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 8px 14px;
+    background: rgba(0,119,255,0.1);
+    border: 1px solid rgba(0,119,255,0.3);
+    color: var(--accent2);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    transition: all 0.2s;
+    cursor: default;
+  }
+
+  .source-tag:hover {
+    background: rgba(0,119,255,0.2);
+    box-shadow: 0 0 12px rgba(0,119,255,0.3);
+  }
+
+  /* ============ CONTACT ============ */
+  #contact { background: var(--bg); }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+  }
+
+  .contact-info h3 {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 1rem;
+  }
+
+  .contact-info p {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--text-dim);
+    margin-bottom: 2rem;
+  }
+
+  .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 14px 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    text-decoration: none;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    transition: all 0.25s;
+  }
+
+  .contact-link:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    box-shadow: var(--glow);
+    transform: translateX(4px);
+  }
+
+  .contact-icon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    color: var(--accent);
+    transition: color 0.25s;
+  }
+
+  .contact-link:hover .contact-icon { color: var(--accent3); }
+
+  /* FORM */
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+
+  .form-label {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+
+  .form-input, .form-textarea {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    padding: 12px 16px;
+    outline: none;
+    transition: border-color 0.25s, box-shadow 0.25s;
+    resize: vertical;
+  }
+
+  .form-input:focus, .form-textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(0,212,255,0.1);
+  }
+
+  .form-textarea { min-height: 120px; }
+
+  /* ============ FOOTER ============ */
+  footer {
+    position: relative;
+    z-index: 1;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 1.5rem 2rem;
+    text-align: center;
+  }
+
+  .footer-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-copy {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    letter-spacing: 1px;
+  }
+
+  .footer-tech {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .footer-tag {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    padding: 3px 10px;
+    background: rgba(0,212,255,0.05);
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    letter-spacing: 1px;
+  }
+
+  /* ============ ANIMATIONS ============ */
+  @keyframes fadeInLeft {
+    from { opacity: 0; transform: translateX(-20px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-in {
+    animation: fadeInUp 0.7s ease both;
+  }
+
+  /* DIVIDER */
+  .hr-glitch {
+    border: none;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    margin: 3rem 0;
+    opacity: 0.4;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .nav-links { display: none; flex-direction: column; position: absolute; top: 60px; left: 0; right: 0; background: var(--bg); border-bottom: 1px solid var(--border); padding: 1rem; }
+    .nav-links.open { display: flex; }
+    .hamburger { display: flex; }
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .bts-grid, .stage-card, .contact-grid { grid-template-columns: 1fr; }
+    .stage-card { grid-template-columns: 1fr; }
+  }
+
+  /* CURSOR EFFECT */
+  .glow-cursor {
+    position: fixed;
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    box-shadow: 0 0 12px var(--accent), 0 0 24px var(--accent);
+    transition: transform 0.1s;
+  }
+
+  /* NOTIFICATION */
+  .notif {
+    position: fixed;
+    bottom: 2rem; right: 2rem;
+    background: var(--surface);
+    border: 1px solid var(--accent3);
+    color: var(--accent3);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    padding: 12px 20px;
+    z-index: 999;
+    transform: translateY(100px);
+    opacity: 0;
+    transition: all 0.4s;
+    pointer-events: none;
+  }
+
+  .notif.show { transform: translateY(0); opacity: 1; }
+</style>
+</head>
+<body>
+
+<div class="glow-cursor" id="cursor"></div>
+<div class="notif" id="notif">✓ Message envoyé avec succès</div>
+
+<!-- ============ NAVBAR ============ -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">SIO<span>.</span>SISR</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#profil">Profil</a></li>
+      <li><a href="#formations">Formations</a></li>
+      <li><a href="#bts">BTS SIO</a></li>
+      <li><a href="#stage">Stage</a></li>
+      <li><a href="#competences">Compétences</a></li>
+      <li><a href="#veille">Veille</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger" onclick="toggleNav()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ PROFIL ============ -->
+<section id="profil">
+  <div class="hero-grid">
+    <div class="hero-left fade-in">
+      <div class="hero-tag">BTS SIO – SISR · 1ère Année</div>
+      <h1>Miguel<br>REIS</h1>
+      <div class="hero-subtitle">Administrateur Réseaux & Systèmes</div>
+      <p class="hero-bio">
+        18 ans — Étudiant en 1ère année de BTS SIO option SISR au Lycée Jean Vilar. Passionné par les infrastructures réseau, la cybersécurité et l'administration des systèmes. Curieux, rigoureux et toujours à la recherche de nouveaux défis techniques.
+      </p>
+      <div class="hero-buttons">
+        <a href="#" class="btn-primary" id="cvBtn" onclick="downloadCV(event)">
+          ⬇ Télécharger mon CV
+        </a>
+        <a href="#contact" class="btn-outline">
+          ✉ Me contacter
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="avatar-frame">
+        <div class="avatar-inner">🖥️</div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value">1<span style="font-size:0.9rem">ère</span></div>
+          <div class="stat-label">Année BTS</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">SISR</div>
+          <div class="stat-label">Option réseau</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">6<span style="font-size:0.9rem">sem</span></div>
+          <div class="stat-label">Stage prévu</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" style="color:var(--accent3)">ON</div>
+          <div class="stat-label">Disponible</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FORMATIONS ============ -->
+<section id="formations">
+  <div class="container">
+    <div class="section-label">// PARCOURS</div>
+    <h2 class="section-title">Mes <span>Formations</span></h2>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-date">2024 — EN COURS</div>
+        <div class="timeline-title">BTS SIO – option SISR</div>
+        <div class="timeline-sub">Lycée Jean Vilar · 1ère Année</div>
+        <div class="timeline-desc">
+          Formation en 2 ans spécialisée dans les Solutions d'Infrastructure, Systèmes et Réseaux.
+          Administration des serveurs Windows/Linux, gestion des réseaux TCP/IP, cybersécurité et virtualisation.
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">2022 — 2025</div>
+        <div class="timeline-title">Baccalauréat</div>
+        <div class="timeline-sub">Lycée Jean Vilar · Mention Assez Bien · 2025</div>
+        <div class="timeline-desc">
+          Baccalauréat obtenu en 2025 avec mention Assez Bien. Développement de l'intérêt pour
+          l'informatique, les systèmes et les réseaux, menant vers le BTS SIO SISR.
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">— 2022</div>
+        <div class="timeline-title">Brevet des Collèges</div>
+        <div class="timeline-sub">Collège · Obtenu en 2022</div>
+        <div class="timeline-desc">
+          Diplôme national du brevet obtenu avec succès. Premiers intérêts pour l'informatique et les technologies numériques.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BTS SIO ============ -->
+<section id="bts">
+  <div class="container">
+    <div class="section-label">// DIPLÔME</div>
+    <h2 class="section-title">BTS <span>SIO</span></h2>
+
+    <div class="bts-grid">
+      <div class="bts-card">
+        <div class="bts-icon">🌐</div>
+        <div class="bts-card-title">C'est quoi le BTS SIO ?</div>
+        <div class="bts-card-text">
+          Le Brevet de Technicien Supérieur Services Informatiques aux Organisations forme des techniciens spécialisés
+          en informatique. Il se décline en deux options : SLAM (développement) et SISR (réseaux et systèmes).
+          La formation dure 2 ans et alterne cours théoriques, projets pratiques et stages en entreprise.
+        </div>
+      </div>
+
+      <div class="bts-card">
+        <div class="bts-icon">🔧</div>
+        <div class="bts-card-title">Option SISR – Spécialité Réseau</div>
+        <div class="bts-card-text">
+          SISR (Solutions d'Infrastructure, Systèmes et Réseaux) forme aux métiers d'administrateur réseau
+          et systèmes. On y apprend à concevoir, déployer et maintenir des infrastructures réseau, gérer des
+          serveurs, assurer la sécurité des systèmes d'information et intervenir sur les équipements réseau (switches, routeurs, firewalls).
+        </div>
+      </div>
+    </div>
+
+    <div class="bts-modules">
+      <div class="bts-modules-title">📚 Modules & matières abordés</div>
+      <div class="module-list">
+        <div class="module-item">Administration systèmes Windows</div>
+        <div class="module-item">Administration Linux / Debian</div>
+        <div class="module-item">Réseaux TCP/IP & protocoles</div>
+        <div class="module-item">Routage & commutation (Cisco)</div>
+        <div class="module-item">Virtualisation VMware / Hyper-V</div>
+        <div class="module-item">Active Directory & GPO</div>
+        <div class="module-item">Cybersécurité & pare-feux</div>
+        <div class="module-item">VPN & accès distant</div>
+        <div class="module-item">Supervision réseau (Zabbix, Nagios)</div>
+        <div class="module-item">Cloud & services Azure</div>
+        <div class="module-item">Sauvegarde & PRA/PCA</div>
+        <div class="module-item">Mathématiques appliquées</div>
+        <div class="module-item">Expression & communication</div>
+        <div class="module-item">Anglais technique IT</div>
+        <div class="module-item">Culture économique & juridique</div>
+        <div class="module-item">Gestion de projet IT</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STAGE ============ -->
+<section id="stage">
+  <div class="container">
+    <div class="section-label">// EXPÉRIENCE</div>
+    <h2 class="section-title">Mon <span>Stage</span></h2>
+
+    <div class="stage-card">
+      <div>
+        <div class="stage-company">Entreprise XYZ</div>
+        <div class="stage-role">TECHNICIEN RÉSEAU & SYSTÈMES — STAGIAIRE</div>
+        <div class="stage-desc">
+          Stage de 6 semaines au sein du service informatique de l'entreprise XYZ.
+          Intégré dans une équipe de 4 techniciens, j'ai participé activement à la gestion
+          quotidienne de l'infrastructure réseau et à divers projets d'évolution du SI.
+        </div>
+        <ul class="stage-tasks">
+          <li>Installation et configuration de postes de travail (Windows 10/11)</li>
+          <li>Administration du serveur Active Directory : création de comptes, GPO</li>
+          <li>Configuration de switches et routeurs Cisco (VLAN, trunking)</li>
+          <li>Mise en place d'une sauvegarde automatisée avec Veeam Backup</li>
+          <li>Rédaction de documentation technique et de procédures d'exploitation</li>
+          <li>Assistance aux utilisateurs et résolution d'incidents (niveaux 1 & 2)</li>
+        </ul>
+      </div>
+      <div class="stage-meta">
+        <div class="meta-item">
+          <div class="meta-label">Période</div>
+          <div class="meta-value">Janv. 2025<br>Fév. 2025</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Durée</div>
+          <div class="meta-value">6 semaines</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Lieu</div>
+          <div class="meta-value">[Ville, 75]</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Secteur</div>
+          <div class="meta-value">ESN / IT Services</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Environnement</div>
+          <div class="badge-grid" style="margin-top:0.4rem">
+            <span class="badge">Cisco</span>
+            <span class="badge">Windows Server</span>
+            <span class="badge">VMware</span>
+            <span class="badge">AD</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMPÉTENCES ============ -->
+<section id="competences">
+  <div class="container">
+    <div class="section-label">// SAVOIR-FAIRE</div>
+    <h2 class="section-title">Mes <span>Compétences</span></h2>
+
+    <div class="skills-grid">
+      <div class="skill-cat">
+        <div class="skill-cat-title">🌐 Réseaux Classiques</div>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">Modèle OSI & TCP/IP</span><span class="skill-pct">80%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">Adressage IP & sous-réseaux (VLSM)</span><span class="skill-pct">75%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">DHCP · DNS · HTTP/S · FTP</span><span class="skill-pct">70%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:70%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">Ethernet · commutation (switches)</span><span class="skill-pct">65%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:65%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">VLAN · Trunking · 802.1Q</span><span class="skill-pct">60%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:60%"></div></div>
+        </div>
+      </div>
+
+      <div class="skill-cat">
+        <div class="skill-cat-title">📡 Routage & Infrastructure</div>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">Routage statique & dynamique</span><span class="skill-pct">65%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:65%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">Protocoles RIP · OSPF</span><span class="skill-pct">55%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:55%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">Cisco IOS (Packet Tracer / GNS3)</span><span class="skill-pct">65%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:65%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">Wi-Fi (802.11 a/b/g/n/ac)</span><span class="skill-pct">55%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:55%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">VPN (OpenVPN · IPsec)</span><span class="skill-pct">50%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:50%"></div></div>
+        </div>
+      </div>
+
+      <div class="skill-cat">
+        <div class="skill-cat-title">🖥️ Systèmes</div>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">Windows Server 2019/2022</span><span class="skill-pct">70%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:70%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">Linux (Debian / Ubuntu)</span><span class="skill-pct">60%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:60%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">Active Directory & GPO</span><span class="skill-pct">65%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:65%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">Virtualisation VMware / VirtualBox</span><span class="skill-pct">55%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:55%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">Sauvegardes & PRA/PCA</span><span class="skill-pct">60%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:60%"></div></div>
+        </div>
+      </div>
+
+      <div class="skill-cat">
+        <div class="skill-cat-title">🔒 Sécurité & Outils</div>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">Firewall (pfSense · iptables)</span><span class="skill-pct">55%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:55%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">Analyse trafic (Wireshark)</span><span class="skill-pct">60%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:60%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">PowerShell · Bash scripting</span><span class="skill-pct">55%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:55%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">Supervision réseau (Zabbix)</span><span class="skill-pct">45%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:45%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">RGPD & bonnes pratiques SSI</span><span class="skill-pct">50%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:50%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="hr-glitch">
+
+    <div style="margin-top:1.5rem">
+      <div class="section-label" style="margin-bottom:0.8rem">// CERTIFICATIONS & SOFT SKILLS</div>
+      <div class="badge-grid">
+        <span class="badge">PIX certifié</span>
+        <span class="badge">Anglais B1</span>
+        <span class="badge">Travail en équipe</span>
+        <span class="badge">Rigueur & méthode</span>
+        <span class="badge">Autonomie</span>
+        <span class="badge">Curiosité technique</span>
+        <span class="badge">Communication</span>
+        <span class="badge">Permis B (en cours)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VEILLE TECHNOLOGIQUE ============ -->
+<section id="veille">
+  <div class="container">
+    <div class="section-label">// ACTUALITÉS TECH</div>
+    <h2 class="section-title">Veille <span>Technologique</span></h2>
+
+    <div class="veille-grid">
+      <div class="veille-card" data-cat="IA Générative">
+        <div class="veille-icon">🤖</div>
+        <div class="veille-title">L'explosion de l'IA générative : ChatGPT, Gemini, Claude</div>
+        <div class="veille-desc">
+          Depuis 2022, les modèles de langage (LLM) ont connu une croissance exponentielle. ChatGPT a atteint 100 millions d'utilisateurs en 2 mois. Ces IA génèrent du texte, du code, des images et des vidéos avec une qualité proche du niveau humain, bouleversant des secteurs entiers.
+        </div>
+        <div class="veille-date">📅 Mai 2025</div>
+      </div>
+
+      <div class="veille-card" data-cat="Emploi & Société">
+        <div class="veille-icon">⚠️</div>
+        <div class="veille-title">L'IA et la destruction de l'emploi : une réalité déjà visible</div>
+        <div class="veille-desc">
+          Selon Goldman Sachs, 300 millions d'emplois pourraient être automatisés. Déjà aujourd'hui : des cabinets juridiques licencient des juristes juniors, des studios graphiques ferment face à Midjourney, et des centres d'appel remplacent leurs agents par des bots conversationnels.
+        </div>
+        <div class="veille-date">📅 Avril 2025</div>
+      </div>
+
+      <div class="veille-card" data-cat="Cybersécurité">
+        <div class="veille-icon">🛡️</div>
+        <div class="veille-title">L'IA au service des cyberattaques : deepfakes et phishing</div>
+        <div class="veille-desc">
+          Les cybercriminels utilisent déjà l'IA pour créer des emails de phishing ultra-personnalisés, des deepfakes audio/vidéo de dirigeants, et automatiser des attaques à grande échelle. En 2024, une fraude par deepfake vocal a coûté 25 millions $ à une entreprise hongkongaise.
+        </div>
+        <div class="veille-date">📅 Mars 2025</div>
+      </div>
+
+      <div class="veille-card" data-cat="Désinformation">
+        <div class="veille-icon">📰</div>
+        <div class="veille-title">Fake news & manipulation de masse par l'IA</div>
+        <div class="veille-desc">
+          L'IA permet de générer des milliers de faux articles, de fausses photos et de fausses vidéos en quelques secondes. Durant les élections de 2024 dans plusieurs pays, des campagnes de désinformation automatisées ont semé la confusion, menaçant les démocraties à l'échelle mondiale.
+        </div>
+        <div class="veille-date">📅 Février 2025</div>
+      </div>
+
+      <div class="veille-card" data-cat="Vie Privée">
+        <div class="veille-icon">👁️</div>
+        <div class="veille-title">Surveillance de masse et atteinte à la vie privée</div>
+        <div class="veille-desc">
+          La reconnaissance faciale alimentée par l'IA est déployée dans les espaces publics par de nombreux États. En Chine, le système de "crédit social" repose sur ces technologies. En Europe, le débat sur la légalité de la reconnaissance faciale en temps réel divise parlements et citoyens.
+        </div>
+        <div class="veille-date">📅 Janvier 2025</div>
+      </div>
+
+      <div class="veille-card" data-cat="Réglementation">
+        <div class="veille-icon">⚖️</div>
+        <div class="veille-title">L'AI Act européen : encadrer l'IA avant qu'il soit trop tard</div>
+        <div class="veille-desc">
+          L'Union Européenne a adopté en 2024 l'AI Act, premier cadre légal mondial sur l'IA. Il classe les systèmes IA par niveau de risque et interdit certains usages (notation sociale, manipulation subliminale). Une réponse nécessaire face aux dérives déjà constatées dans le monde réel.
+        </div>
+        <div class="veille-date">📅 Décembre 2024</div>
+      </div>
+    </div>
+
+    <div class="veille-sources">
+      <div class="veille-sources-title">🔍 Mes sources de veille</div>
+      <div class="sources-list">
+        <span class="source-tag">🌐 LeMonde.fr</span>
+        <span class="source-tag">🌐 ZDNet FR</span>
+        <span class="source-tag">📖 ANSSI</span>
+        <span class="source-tag">🌐 01Net</span>
+        <span class="source-tag">📰 Numerama</span>
+        <span class="source-tag">📺 YouTube – Micode</span>
+        <span class="source-tag">💬 Reddit r/artificial</span>
+        <span class="source-tag">📰 MIT Technology Review</span>
+        <span class="source-tag">⚖️ EU AI Act (europa.eu)</span>
+        <span class="source-tag">🎓 OpenClassrooms</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact">
+  <div class="container">
+    <div class="section-label">// DISPONIBLE</div>
+    <h2 class="section-title">Me <span>Contacter</span></h2>
+
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Travaillons ensemble</h3>
+        <p>
+          Disponible pour des opportunités de stage, d'alternance ou pour échanger
+          sur des sujets liés aux réseaux et systèmes. N'hésitez pas à me contacter !
+        </p>
+
+        <div class="contact-links">
+          <a href="mailto:reismiguel0607@gmail.com" class="contact-link">
+            <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+            </svg>
+            <span>reismiguel0607@gmail.com</span>
+          </a>
+          <a href="tel:+33782922128" class="contact-link">
+            <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.85a16 16 0 0 0 6.29 6.29l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            <span>07 82 92 21 28</span>
+          </a>
+          <a href="https://linkedin.com/in/votreprofil" target="_blank" class="contact-link">
+            <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>
+            </svg>
+            <span>linkedin.com/in/votreprofil</span>
+          </a>
+          <a href="https://github.com/votreprofil" target="_blank" class="contact-link">
+            <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.2c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/>
+            </svg>
+            <span>github.com/votreprofil</span>
+          </a>
+          <a href="#" class="contact-link" onclick="downloadCV(event)">
+            <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/>
+            </svg>
+            <span>Télécharger mon CV (.pdf)</span>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <div class="contact-form" id="contactForm">
+          <div class="form-group">
+            <label class="form-label">Nom complet</label>
+            <input type="text" class="form-input" placeholder="Jean Dupont" id="fname">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Adresse email</label>
+            <input type="email" class="form-input" placeholder="jean.dupont@email.com" id="femail">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Sujet</label>
+            <input type="text" class="form-input" placeholder="Proposition de stage / Question..." id="fsubject">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Message</label>
+            <textarea class="form-textarea" placeholder="Votre message..." id="fmessage"></textarea>
+          </div>
+          <button class="btn-primary" onclick="sendMessage()" style="align-self:flex-start; border:none; font-family: var(--font-display);">
+            ➤ Envoyer le message
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-copy">© 2025 – Miguel REIS · BTS SIO SISR 1ère année · Lycée Jean Vilar</div>
+    <div class="footer-tech">
+      <span class="footer-tag">HTML5</span>
+      <span class="footer-tag">CSS3</span>
+      <span class="footer-tag">JavaScript</span>
+      <span class="footer-tag">BTS SIO</span>
+      <span class="footer-tag">SISR</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Cursor glow
+  const cursor = document.getElementById('cursor');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = (e.clientX - 3) + 'px';
+    cursor.style.top = (e.clientY - 3) + 'px';
+  });
+
+  // Nav toggle
+  function toggleNav() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+
+  // Close nav on link click (mobile)
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => {
+      document.getElementById('navLinks').classList.remove('open');
+    });
+  });
+
+  // Active nav link on scroll
+  const sections = document.querySelectorAll('section');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 80) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = '';
+      if (a.getAttribute('href') === '#' + current) {
+        a.style.color = 'var(--accent)';
+      }
+    });
+  });
+
+  // CV download (placeholder)
+  function downloadCV(e) {
+    e.preventDefault();
+    showNotif('📄 Remplacez ce lien par votre vrai fichier CV !');
+  }
+
+  // Message form
+  function sendMessage() {
+    const name = document.getElementById('fname').value;
+    const email = document.getElementById('femail').value;
+    const msg = document.getElementById('fmessage').value;
+    if (!name || !email || !msg) {
+      showNotif('⚠ Veuillez remplir tous les champs');
+      return;
+    }
+    showNotif('✓ Message envoyé avec succès !');
+    document.getElementById('fname').value = '';
+    document.getElementById('femail').value = '';
+    document.getElementById('fsubject').value = '';
+    document.getElementById('fmessage').value = '';
+  }
+
+  function showNotif(msg) {
+    const n = document.getElementById('notif');
+    n.textContent = msg;
+    n.classList.add('show');
+    setTimeout(() => n.classList.remove('show'), 3000);
+  }
+
+  // Animate bars on scroll
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.skill-fill').forEach(bar => {
+          bar.style.animation = 'none';
+          bar.offsetHeight;
+          bar.style.animation = 'growBar 1.2s ease both';
+        });
+      }
+    });
+  }, { threshold: 0.3 });
+
+  document.querySelectorAll('.skill-cat').forEach(el => observer.observe(el));
+
+  // Typing effect on hero
+  const typed = document.querySelector('.hero-subtitle');
+  const text = typed ? typed.textContent : '';
+  if (typed) {
+    typed.textContent = '';
+    let i = 0;
+    const type = () => {
+      if (i < text.length) {
+        typed.textContent += text[i++];
+        setTimeout(type, 60);
+      }
+    };
+    setTimeout(type, 600);
+  }
+</script>
+</body>
+</html>

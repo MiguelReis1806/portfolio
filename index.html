@@ -7,15 +7,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;500;600;700&family=Exo+2:wght@300;400;600;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg:       #ffffff;
-    --bg2:      #faf5f5;
-    --surface:  #fff0f0;
-    --surface2: #ffe8e8;
+    --bg:       #0d0d0d;
+    --bg2:      #111111;
+    --surface:  #161616;
+    --surface2: #1e1e1e;
     --accent:   #e63c35;
     --accent2:  #b51e18;
     --accent3:  #ff6058;
-    --text:     #1a0505;
-    --text-dim: #8a3a38;
+    --text:     #f0eeee;
+    --text-dim: #888888;
     --border:   rgba(230,60,53,.22);
     --glow:     0 0 20px rgba(230,60,53,.3);
     --font-mono:'Share Tech Mono', monospace;
@@ -57,7 +57,7 @@
   /* NAV */
   nav{
     position:fixed;top:28px;left:0;right:0;z-index:800;
-    background:rgba(255,255,255,.95);
+    background:rgba(13,13,13,.95);
     backdrop-filter:blur(16px);
     border-bottom:1px solid var(--border);
     padding:0 2rem;
@@ -98,12 +98,12 @@
   .burger.o span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px);}
   .mob-menu{
     display:none;position:fixed;inset:0;z-index:750;
-    background:rgba(255,255,255,.98);flex-direction:column;align-items:center;justify-content:center;gap:2rem;
+    background:rgba(13,13,13,.98);flex-direction:column;align-items:center;justify-content:center;gap:2rem;
   }
   .mob-menu.o{display:flex;}
   .mob-menu a{
     font-family:var(--font-display);font-size:1.8rem;font-weight:700;
-    color:#1a0505;text-decoration:none;letter-spacing:3px;text-transform:uppercase;
+    color:#f0eeee;text-decoration:none;letter-spacing:3px;text-transform:uppercase;
     transition:color .2s;
   }
   .mob-menu a:hover{color:var(--accent);}
@@ -133,7 +133,7 @@
   }
   .section-title{
     font-family:var(--font-display);font-size:clamp(2rem,5vw,3.5rem);
-    font-weight:700;color:#1a0505;line-height:1.1;margin-bottom:2.5rem;
+    font-weight:700;color:#f0eeee;line-height:1.1;margin-bottom:2.5rem;
   }
   .section-title span{color:var(--accent);}
 
@@ -160,7 +160,7 @@
   .hero-eyebrow::before{content:'';display:block;width:32px;height:1px;background:var(--accent);}
   h1{
     font-family:var(--font-display);font-size:clamp(2.5rem,6vw,4.5rem);
-    font-weight:800;color:#1a0505;line-height:1;margin-bottom:.5rem;
+    font-weight:800;color:#f0eeee;line-height:1;margin-bottom:.5rem;
   }
   .hero-subtitle{
     font-family:var(--font-display);font-size:clamp(1rem,2.5vw,1.6rem);
@@ -246,7 +246,7 @@
     box-shadow:0 0 10px var(--accent);
   }
   .tl-date{font-family:var(--font-mono);font-size:.75rem;color:var(--accent3);letter-spacing:2px;margin-bottom:.4rem;}
-  .tl-title{font-family:var(--font-display);font-size:1.3rem;font-weight:700;color:#1a0505;margin-bottom:.3rem;}
+  .tl-title{font-family:var(--font-display);font-size:1.3rem;font-weight:700;color:#f0eeee;margin-bottom:.3rem;}
   .tl-sub{font-size:.85rem;color:var(--accent);margin-bottom:.6rem;}
   .tl-desc{font-size:.9rem;line-height:1.6;color:var(--text-dim);}
   .tl-badge{
@@ -272,7 +272,7 @@
   .bts-card-title{font-family:var(--font-display);font-size:1.1rem;font-weight:700;color:var(--accent);letter-spacing:1px;margin-bottom:.8rem;}
   .bts-card-text{font-size:.9rem;line-height:1.6;color:var(--text-dim);}
   .bts-modules{background:var(--surface);border:1px solid var(--border);padding:2rem;}
-  .bts-modules-title{font-family:var(--font-display);font-size:1.1rem;font-weight:700;color:#1a0505;margin-bottom:1.5rem;}
+  .bts-modules-title{font-family:var(--font-display);font-size:1.1rem;font-weight:700;color:#f0eeee;margin-bottom:1.5rem;}
   .module-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.75rem;}
   .module-item{
     display:flex;align-items:center;gap:.6rem;
@@ -316,7 +316,7 @@
   .stg-header-left{display:flex;flex-direction:column;gap:.2rem;}
   .stg-header-right{display:flex;align-items:center;gap:1rem;flex-shrink:0;}
 
-  .stg-company{font-family:var(--font-display);font-size:1.1rem;font-weight:700;color:#1a0505;}
+  .stg-company{font-family:var(--font-display);font-size:1.1rem;font-weight:700;color:#f0eeee;}
   .stg-role-txt{font-family:var(--font-mono);font-size:.65rem;color:var(--accent);letter-spacing:1.5px;}
   .stg-period{font-family:var(--font-mono);font-size:.65rem;color:var(--text-dim);white-space:nowrap;}
   .stg-arrow{font-size:1rem;color:var(--text-dim);transition:transform .35s,color .25s;}
@@ -363,7 +363,7 @@
 
   .stg-meta-col{display:flex;flex-direction:column;gap:1rem;}
   .meta-block .meta-l{font-family:var(--font-mono);font-size:.6rem;letter-spacing:2px;text-transform:uppercase;color:var(--text-dim);margin-bottom:.2rem;}
-  .meta-block .meta-v{font-size:.88rem;font-weight:600;color:#1a0505;}
+  .meta-block .meta-v{font-size:.88rem;font-weight:600;color:#f0eeee;}
 
   /* ══ COMPÉTENCES ══ */
   #competences{background:var(--bg);}
@@ -417,7 +417,7 @@
     padding:3px 9px;border-radius:100px;
     background:rgba(230,60,53,.1);border:1px solid rgba(230,60,53,.2);color:var(--accent);
   }
-  .v-t{font-family:var(--font-display);font-size:.97rem;font-weight:700;color:#1a0505;margin-bottom:.5rem;line-height:1.35;}
+  .v-t{font-family:var(--font-display);font-size:.97rem;font-weight:700;color:#f0eeee;margin-bottom:.5rem;line-height:1.35;}
   .v-b{font-size:.85rem;line-height:1.7;color:var(--text-dim);flex:1;}
   .v-d{font-family:var(--font-mono);font-size:.66rem;color:var(--text-dim);margin-top:1rem;padding-top:.7rem;border-top:1px solid var(--border);}
   .v-big{
@@ -440,7 +440,7 @@
   /* ══ CONTACT ══ */
   #contact{background:var(--bg);}
   .cg{display:grid;grid-template-columns:1fr 1fr;gap:3rem;}
-  .cl h3{font-family:var(--font-display);font-size:1.4rem;font-weight:700;color:#1a0505;margin-bottom:.8rem;}
+  .cl h3{font-family:var(--font-display);font-size:1.4rem;font-weight:700;color:#f0eeee;margin-bottom:.8rem;}
   .cl p{font-size:.95rem;line-height:1.8;color:var(--text-dim);margin-bottom:2rem;}
   .clinks{display:flex;flex-direction:column;gap:.8rem;}
   .clink{
@@ -549,7 +549,7 @@
       <div class="hero-eyebrow rev">BTS SIO — SISR · 1ère Année · Lycée Jean Vilar</div>
       <h1 class="rev">Miguel Reis</h1>
       <div class="hero-subtitle rev" id="typed-sub"><span id="typed"></span><span style="color:var(--accent)">|</span></div>
-      <div class="stage-badge rev"><div class="badge-dot"></div>Recherche stage · 25 mai → 3 juil. 2026</div>
+      <div class="stage-badge rev"><div class="badge-dot"></div>Recherche stage · 11 jan. → 26 fév. 2027</div>
       <p class="hero-bio rev">19 ans — Lycée Jean Vilar, Plaisir (78). Passionné par les réseaux, les systèmes et la cybersécurité. Fort de plusieurs expériences professionnelles, je construis mes compétences en infrastructure IT avec rigueur et curiosité.</p>
       <div class="hero-buttons rev">
         <a href="CV_Miguel_Reis.pdf" download class="btn-primary">
@@ -588,7 +588,7 @@
       <div class="tl-item rev">
         <div class="tl-date">2022 — 2025</div>
         <div class="tl-title">Bac Pro Systèmes Numériques — Option RISC</div>
-        <div class="tl-sub">Lycée Jean Vilar · Plaisir (78) · 2025</div>
+        <div class="tl-sub">Lycée Jean Moulin · Le Chesnay-Rocquencourt (78)</div>
         <div class="tl-desc">Baccalauréat professionnel axé sur les Réseaux Informatiques et Systèmes Communicants — bases solides en infrastructure réseau.</div>
         <div class="tl-badge">🏅 Mention Bien</div>
       </div>
@@ -721,7 +721,7 @@
             </div>
             <div class="stg-meta-col">
               <div class="meta-block"><div class="meta-l">Durée</div><div class="meta-v">6 semaines</div></div>
-              <div class="meta-block"><div class="meta-l">Période</div><div class="meta-v">25 mai → 3 juil. 2026</div></div>
+              <div class="meta-block"><div class="meta-l">Période</div><div class="meta-v">11 jan. → 26 fév. 2027</div></div>
               <div class="meta-block"><div class="meta-l">Lieu</div><div class="meta-v">Saint-Quentin-en-Yvelines (78)</div></div>
               <div class="meta-block"><div class="meta-l">Organisme</div><div class="meta-v">Collectivité territoriale</div></div>
             </div>
@@ -891,25 +891,26 @@
         <div>
           <div class="big-ico">🤖</div>
           <div class="v-cat" style="display:inline-block;margin-bottom:.8rem">Sujet principal</div>
-          <div class="v-t">L'explosion de l'IA générative depuis 2022</div>
-          <div class="v-b">Depuis le lancement de ChatGPT en novembre 2022, les LLM ont envahi notre quotidien. ChatGPT a atteint 100M d'utilisateurs en 2 mois. Des IA comme Gemini, Claude ou Mistral génèrent texte, code et images avec une qualité parfois indiscernable du niveau humain.</div>
-          <div class="v-d">📅 Veille permanente — 2025</div>
+          <div class="v-t">L'IA générative en 2025-2026 : une révolution mondiale</div>
+          <div class="v-b">En 2025, l'IA générative s'est imposée partout : GPT-4o, Gemini 2.0, Claude 3.5, Mistral Large. Les modèles multimodaux comprennent désormais texte, images, audio et vidéo simultanément. L'IA est intégrée dans les navigateurs, les OS, les suites bureautiques et les outils professionnels. On parle d'agents autonomes capables d'effectuer des tâches complexes sans intervention humaine.</div>
+          <div class="v-d">📅 Veille continue — 2025-2026</div>
         </div>
         <div>
-          <div class="v-t">Pourquoi ce sujet ?</div>
-          <div class="v-b">En tant que futur administrateur réseau, l'IA m'impacte directement : AIOps, cyberattaques IA, évolution rapide des métiers IT. Comprendre ces changements est indispensable pour ma future carrière.</div>
+          <div class="v-t">Pourquoi ce sujet m'impacte directement</div>
+          <div class="v-b">En tant que futur administrateur réseau SISR, l'IA transforme mon métier : outils AIOps pour la supervision, détection d'intrusions par ML, cyberattaques de plus en plus sophistiquées. Les DSI intègrent l'IA dans leurs infrastructures. Se former et comprendre ces évolutions est devenu indispensable.</div>
         </div>
       </div>
-      <div class="vc rev"><div class="vc-top"><div class="v-ico">⚠️</div><div class="v-cat">Emploi</div></div><div class="v-t">Des métiers menacés par l'automatisation</div><div class="v-b">Goldman Sachs estime que 300M d'emplois pourraient être automatisés d'ici 2030. Cabinets juridiques, studios, centres d'appels : l'IA remplace déjà des travailleurs.</div><div class="v-d">📅 Avril 2025</div></div>
-      <div class="vc rev"><div class="vc-top"><div class="v-ico">🛡️</div><div class="v-cat">Cybersécurité</div></div><div class="v-t">L'IA au service des cyberattaques</div><div class="v-b">Phishing personnalisé, deepfakes, attaques automatisées. En 2024, une fraude par deepfake vocal a coûté 25M$ à une entreprise hongkongaise.</div><div class="v-d">📅 Mars 2025</div></div>
-      <div class="vc rev"><div class="vc-top"><div class="v-ico">📰</div><div class="v-cat">Désinformation</div></div><div class="v-t">Fake news générées par IA</div><div class="v-b">Des milliers de faux articles et vidéos générés en secondes. Durant les élections 2024, des campagnes automatisées ont semé la confusion dans plusieurs démocraties.</div><div class="v-d">📅 Fév. 2025</div></div>
-      <div class="vc rev"><div class="vc-top"><div class="v-ico">👁️</div><div class="v-cat">Vie privée</div></div><div class="v-t">Surveillance et reconnaissance faciale</div><div class="v-b">La reconnaissance faciale IA est déployée dans les espaces publics. En Europe, le débat sur sa légalité soulève de sérieuses questions éthiques.</div><div class="v-d">📅 Jan. 2025</div></div>
-      <div class="vc rev"><div class="vc-top"><div class="v-ico">⚖️</div><div class="v-cat">Réglementation</div></div><div class="v-t">L'AI Act européen</div><div class="v-b">L'UE a adopté en 2024 le premier cadre légal mondial sur l'IA. Il classe les systèmes par niveau de risque et interdit certains usages dangereux.</div><div class="v-d">📅 Déc. 2024</div></div>
+      <div class="vc rev"><div class="vc-top"><div class="v-ico">⚠️</div><div class="v-cat">Emploi</div></div><div class="v-t">Les agents IA remplacent des postes entiers</div><div class="v-b">En 2025-2026, les agents IA autonomes automatisent des workflows complets : rédaction, support client, analyse de données, code. Des entreprises comme Klarna ont remplacé 700 agents humains par l'IA. Le débat sur l'adaptation des formations est mondial.</div><div class="v-d">📅 Octobre 2026</div></div>
+      <div class="vc rev"><div class="vc-top"><div class="v-ico">🛡️</div><div class="v-cat">Cybersécurité</div></div><div class="v-t">IA offensive : la nouvelle menace</div><div class="v-b">Les cyberattaques générées par IA explosent : phishing ultra-personnalisé, deepfakes vocaux pour fraude, malwares adaptatifs. En 2025, le nombre de cyberattaques assistées par IA a augmenté de 60%. Les SOC intègrent désormais des contre-mesures IA pour y répondre.</div><div class="v-d">📅 Novembre 2026</div></div>
+      <div class="vc rev"><div class="vc-top"><div class="v-ico">📰</div><div class="v-cat">Désinformation</div></div><div class="v-t">Deepfakes et désinformation à grande échelle</div><div class="v-b">Les deepfakes vidéo et audio de personnalités publiques sont indétectables à l'œil nu. Durant les élections françaises et américaines de 2025-2026, des campagnes de désinformation massives IA ont circulé sur les réseaux. Des outils de détection émergent mais peinent à suivre.</div><div class="v-d">📅 Octobre 2026</div></div>
+      <div class="vc rev"><div class="vc-top"><div class="v-ico">👁️</div><div class="v-cat">Vie privée</div></div><div class="v-t">IA et surveillance : où est la limite ?</div><div class="v-b">La reconnaissance faciale temps réel s'étend malgré les restrictions de l'AI Act. En Chine, des systèmes de crédit social IA sont opérationnels. En Europe, le débat sur l'équilibre sécurité/vie privée est au cœur des discussions législatives depuis 2025.</div><div class="v-d">📅 Septembre 2026</div></div>
+      <div class="vc rev"><div class="vc-top"><div class="v-ico">⚖️</div><div class="v-cat">Réglementation</div></div><div class="v-t">L'AI Act en application depuis 2025</div><div class="v-b">L'AI Act européen est entré en application progressive depuis août 2024. En 2025-2026, les entreprises doivent se conformer aux règles sur les systèmes à haut risque. Des sanctions pouvant atteindre 35M€ ou 7% du CA mondial sont désormais applicables.</div><div class="v-d">📅 Novembre 2026</div></div>
     </div>
     <div class="srcs rev">
       <span class="src">🌐 LeMonde.fr</span><span class="src">📰 Numerama</span><span class="src">📖 ANSSI</span>
       <span class="src">🌐 ZDNet FR</span><span class="src">📺 Micode (YouTube)</span>
-      <span class="src">📰 MIT Technology Review</span><span class="src">⚖️ EU AI Act</span><span class="src">🌐 01Net</span>
+      <span class="src">📰 MIT Technology Review</span><span class="src">⚖️ EU AI Act</span>
+      <span class="src">🌐 01Net</span><span class="src">📺 Underscore_ (YouTube)</span>
     </div>
   </div>
 </section>
@@ -922,7 +923,7 @@
     <div class="cg">
       <div class="cl rev left">
         <h3>Travaillons ensemble.</h3>
-        <p>Disponible pour un stage du <strong style="color:var(--accent3)">25 mai au 3 juillet 2026</strong>. N'hésitez pas !</p>
+        <p>Disponible pour un stage du <strong style="color:var(--accent3)">11 janvier au 26 février 2027</strong>. N'hésitez pas !</p>
         <div class="clinks">
           <a href="mailto:reismiguel0607@gmail.com" class="clink">
             <div class="cico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></div>
@@ -964,7 +965,7 @@
 <script>
 /* TICKER */
 const tk=document.getElementById('tk');
-const msg='Miguel Reis · BTS SIO SISR · Réseaux & Systèmes · Lycée Jean Vilar · Plaisir 78 · Recherche stage mai–juillet 2026 · ';
+const msg='Miguel Reis · BTS SIO SISR · Réseaux & Systèmes · Lycée Jean Vilar · Plaisir 78 · Recherche stage jan.–fév. 2027 · ';
 for(let i=0;i<2;i++){const s=document.createElement('span');s.textContent=msg+msg;tk.appendChild(s);}
 
 /* PROGRESS */
